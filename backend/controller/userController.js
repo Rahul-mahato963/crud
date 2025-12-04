@@ -1,4 +1,3 @@
-// backend/src/controllers/userController.js
 import {
   getAllUsers,
   getUserById,
@@ -7,7 +6,6 @@ import {
   deleteUser,
 } from "../model/userModel.js";
 
-// Get all users
 export const fetchUsers = (req, res) => {
   getAllUsers((err, results) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -15,7 +13,6 @@ export const fetchUsers = (req, res) => {
   });
 };
 
-// Get user by ID
 export const fetchUserById = (req, res) => {
   const id = req.params.id;
   getUserById(id, (err, results) => {
@@ -25,7 +22,6 @@ export const fetchUserById = (req, res) => {
   });
 };
 
-// Create new user
 export const addUser = (req, res) => {
   const data = req.body;
   createUser(data, (err, insertId) => {
@@ -34,7 +30,6 @@ export const addUser = (req, res) => {
   });
 };
 
-// Update user
 export const modifyUser = (req, res) => {
   const id = req.params.id;
   const data = req.body;
@@ -44,7 +39,6 @@ export const modifyUser = (req, res) => {
   });
 };
 
-// Delete user
 export const removeUser = (req, res) => {
   const id = req.params.id;
   deleteUser(id, (err, results) => {

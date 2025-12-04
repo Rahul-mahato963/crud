@@ -12,7 +12,7 @@ const UserList = ({ setEditingUser }) => {
       setUsers(res.data);
     } catch (err) {
       console.error(err);
-      alert("Failed to fetch users");
+      
     }
   };
 
@@ -27,7 +27,7 @@ const UserList = ({ setEditingUser }) => {
       setUsers(users.filter((user) => user.id !== id));
     } catch (err) {
       console.error(err);
-      alert("Failed to delete user");
+     
     }
   };
 

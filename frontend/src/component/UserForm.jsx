@@ -21,18 +21,18 @@ const UserForm = ({ editingUser, setEditingUser }) => {
     e.preventDefault();
     try {
       if (editingUser) {
-        // Update
-        await axios.post(`${API_URL}/${editingUser.id}`, { name, email });
-        alert("User updated");
+       
+        await axios.put(`${API_URL}/${editingUser.id}`, { name, email });
+       
       } else {
-        // Create
+        
         await axios.post(API_URL, { name, email });
         alert("User created");
       }
       setEditingUser(null);
       setName("");
       setEmail("");
-      window.location.reload(); // refresh list
+      window.location.reload(); 
     } catch (err) {
       console.error(err);
       alert("Something went wrong");
