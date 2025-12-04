@@ -35,7 +35,7 @@ const UserForm = ({ editingUser, setEditingUser }) => {
       window.location.reload(); 
     } catch (err) {
       console.error(err);
-      alert("Something went wrong");
+      
     }
   };
 
